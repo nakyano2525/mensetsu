@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<title>面接対策クイズ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+  --bg:#0A0A0F;
+
+  --bg2:#12121A;
+
+  --bg3:#1A1A26;
+
+  --card:#16161F;
+
+  --card2:#1E1E2C;
+
+  --border:rgba(255,255,255,0.07);
+
+  --border2:rgba(255,255,255,0.13);
+
+  --text:#F0EEF8;
+
+  --text2:#9896B0;
+
+  --text3:#5C5A72;
+
+  --c1:#7B6FFF;--c1l:rgba(123,111,255,.15);--c1ll:rgba(123,111,255,.07);
+
+  --c2:#00C9A7;--c2l:rgba(0,201,167,.15);--c2ll:rgba(0,201,167,.07);
+
+  --c3:#FF6B6B;--c3l:rgba(255,107,107,.15);--c3ll:rgba(255,107,107,.07);
+
+  --c4:#FF9BDD;--c4l:rgba(255,155,221,.15);--c4ll:rgba(255,155,221,.07);
+
+  --c5:#FFD060;--c5l:rgba(255,208,96,.15);--c5ll:rgba(255,208,96,.07);
+
+  --c6:#4ECDC4;--c6l:rgba(78,205,196,.15);--c6ll:rgba(78,205,196,.07);
+
+  --ok:#2AE88A;--ok-bg:rgba(42,232,138,.08);--ok-bdr:rgba(42,232,138,.25);
+
+  --ng:#FF5F5F;--ng-bg:rgba(255,95,95,.08);--ng-bdr:rgba(255,95,95,.25);
+
+  --r:16px;
+
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding-bottom:80px;overflow-x:hidden;}
+
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4;}
+
+
+/* HEADER */
+
+.hdr{width:100%;padding:18px 24px 16px;display:flex;align-items:center;justify-content:center;gap:10px;position:sticky;top:0;z-index:50;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+
+.hdr-dot{width:7px;height:7px;border-radius:50%;background:var(--c1);box-shadow:0 0 10px var(--c1);animation:pulse 2s infinite;}
+
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+.hdr-logo{font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:.12em;background:linear-gradient(135deg,#fff 0%,#9896B0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+
+/* SCREENS */
+
+.screen{width:100%;max-width:640px;padding:0 16px;display:none;position:relative;z-index:1;}
+
+.screen.active{display:block;}
+
+
+/* HOME */
+
+.home-hero{padding:36px 0 24px;text-align:center;}
+
+.home-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--c1);border:1px solid rgba(123,111,255,.35);padding:4px 14px;border-radius:99px;margin-bottom:16px;}
+
+.home-hero h1{font-family:'Bebas Neue',cursive;font-size:46px;letter-spacing:.08em;line-height:1.05;background:linear-gradient(135deg,#fff 0%,var(--c1) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.home-hero p{font-size:13px;color:var(--text2);margin-top:12px;line-height:1.8;}
+
+
+/* CATEGORY GRID */
+
+.cat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:4px;}
+
+.cat-btn{position:relative;padding:20px 16px 18px;border-radius:var(--r);border:1px solid var(--border);background:var(--card);cursor:pointer;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;overflow:hidden;}
+
+.cat-btn .glow{position:absolute;top:-40px;right:-40px;width:100px;height:100px;border-radius:50%;filter:blur(35px);opacity:.35;pointer-events:none;}
+
+.cat-btn:hover{transform:translateY(-3px);}
+
+.cat-btn:active{transform:scale(.97);}
+
+.cat-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;position:relative;z-index:1;}
+
+.cat-icon svg{width:18px;height:18px;}
+
+.cat-name{font-size:14px;font-weight:700;color:var(--text);display:block;line-height:1.3;position:relative;z-index:1;}
+
+.cat-desc{font-size:11px;color:var(--text2);margin-top:5px;line-height:1.6;display:block;position:relative;z-index:1;}
+
+.cat-cnt{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.04em;}
+
+
+.c-r .glow{background:var(--c1);}.c-r:hover{box-shadow:0 8px 30px var(--c1l);border-color:rgba(123,111,255,.25);}
+
+.c-r .cat-icon{background:var(--c1l);}.c-r .cat-icon svg{stroke:var(--c1);}
+
+.c-r .cat-cnt{background:var(--c1l);color:var(--c1);}
+
+.c-t .glow{background:var(--c2);}.c-t:hover{box-shadow:0 8px 30px var(--c2l);border-color:rgba(0,201,167,.25);}
+
+.c-t .cat-icon{background:var(--c2l);}.c-t .cat-icon svg{stroke:var(--c2);}
+
+.c-t .cat-cnt{background:var(--c2l);color:var(--c2);}
+
+.c-s .glow{background:var(--c3);}.c-s:hover{box-shadow:0 8px 30px var(--c3l);border-color:rgba(255,107,107,.25);}
+
+.c-s .cat-icon{background:var(--c3l);}.c-s .cat-icon svg{stroke:var(--c3);}
+
+.c-s .cat-cnt{background:var(--c3l);color:var(--c3);}
+
+.c-q .glow{background:var(--c4);}.c-q:hover{box-shadow:0 8px 30px var(--c4l);border-color:rgba(255,155,221,.25);}
+
+.c-q .cat-icon{background:var(--c4l);}.c-q .cat-icon svg{stroke:var(--c4);}
+
+.c-q .cat-cnt{background:var(--c4l);color:var(--c4);}
+
+.c-g .glow{background:var(--c5);}.c-g:hover{box-shadow:0 8px 30px var(--c5l);border-color:rgba(255,208,96,.25);}
+
+.c-g .cat-icon{background:var(--c5l);}.c-g .cat-icon svg{stroke:var(--c5);}
+
+.c-g .cat-cnt{background:var(--c5l);color:var(--c5);}
+
+.c-m{background:linear-gradient(135deg,rgba(78,205,196,.06) 0%,rgba(123,111,255,.06) 100%);border-color:rgba(78,205,196,.15);}
+
+.c-m .glow{background:var(--c6);}.c-m:hover{box-shadow:0 8px 40px var(--c6l);border-color:rgba(78,205,196,.3);}
+
+.c-m .cat-icon{background:var(--c6l);}.c-m .cat-icon svg{stroke:var(--c6);}
+
+.c-m .cat-cnt{background:var(--c6l);color:var(--c6);}
+
+.c-m .cat-name{background:linear-gradient(90deg,var(--c6),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+
+/* PROGRESS */
+
+.prog-wrap{padding:20px 0 0;}
+
+.prog-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+
+.prog-lbl{font-size:12px;color:var(--text2);font-weight:500;letter-spacing:.06em;}
+
+.prog-pct{font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:.06em;color:var(--text);}
+
+.prog-track{height:3px;background:var(--border);border-radius:99px;overflow:visible;position:relative;}
+
+.prog-fill{height:3px;border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);position:relative;}
+
+.prog-fill::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:inherit;box-shadow:0 0 10px currentColor;}
+
+.back-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text3);background:none;border:none;cursor:pointer;padding:4px 0;margin-bottom:6px;font-family:'Noto Sans JP',sans-serif;transition:color .15s;}
+
+.back-btn:hover{color:var(--text2);}
+
+.back-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+
+/* QUIZ CARD */
+
+.qcard{background:var(--card);border-radius:20px;border:1px solid var(--border);margin-top:14px;padding:26px 22px 24px;animation:slideUp .35s cubic-bezier(.4,0,.2,1);}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+.ax-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:5px 12px;border-radius:99px;letter-spacing:.06em;margin-bottom:14px;}
+
+.ax-tag .dot{width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor;flex-shrink:0;}
+
+.ax-r{background:var(--c1l);color:var(--c1);border:1px solid rgba(123,111,255,.2);}
+
+.ax-t{background:var(--c2l);color:var(--c2);border:1px solid rgba(0,201,167,.2);}
+
+.ax-s{background:var(--c3l);color:var(--c3);border:1px solid rgba(255,107,107,.2);}
+
+.ax-q{background:var(--c4l);color:var(--c4);border:1px solid rgba(255,155,221,.2);}
+
+.ax-g{background:var(--c5l);color:var(--c5);border:1px solid rgba(255,208,96,.2);}
+
+.ax-m{background:var(--c6l);color:var(--c6);border:1px solid rgba(78,205,196,.2);}
+
+.q-type-lbl{font-size:10px;color:var(--text3);letter-spacing:.1em;font-weight:700;margin-bottom:8px;text-transform:uppercase;}
+
+.q-text{font-size:15px;font-weight:700;line-height:1.78;color:var(--text);margin-bottom:20px;}
+
+
+/* OPTIONS */
+
+.opts{display:flex;flex-direction:column;gap:8px;}
+
+.opt{width:100%;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--border2);background:var(--bg3);font-size:13px;font-family:'Noto Sans JP',sans-serif;color:var(--text2);cursor:pointer;line-height:1.7;transition:all .16s;-webkit-tap-highlight-color:transparent;position:relative;overflow:hidden;}
+
+.opt::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;border-radius:2px 0 0 2px;transition:background .16s;}
+
+.opt:hover:not(:disabled){background:var(--card2);color:var(--text);border-color:var(--border2);}
+
+.opt:active:not(:disabled){transform:scale(.985);}
+
+.opt.selected{background:var(--c1ll);color:var(--text);border-color:rgba(123,111,255,.35);}
+
+.opt.selected::before{background:var(--c1);}
+
+.opt.correct{background:var(--ok-bg)!important;color:var(--ok)!important;border-color:var(--ok-bdr)!important;}
+
+.opt.correct::before{background:var(--ok)!important;}
+
+.opt.wrong{background:var(--ng-bg)!important;color:var(--ng)!important;border-color:var(--ng-bdr)!important;}
+
+.opt.wrong::before{background:var(--ng)!important;}
+
+.opt:disabled{cursor:default;}
+
+
+/* SORT */
+
+.sort-area{display:flex;flex-direction:column;gap:7px;}
+
+.sort-item{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:12px;border:1px solid var(--border2);background:var(--bg3);font-size:13px;color:var(--text2);cursor:grab;user-select:none;transition:box-shadow .15s,background .15s;}
+
+.sort-item:hover{background:var(--card2);color:var(--text);}
+
+.sort-item.dragging{opacity:.4;box-shadow:0 10px 40px rgba(0,0,0,.6);}
+
+.sort-handle{flex-shrink:0;display:flex;flex-direction:column;gap:3px;}
+
+.sort-handle span{display:block;width:14px;height:1.5px;background:var(--text3);border-radius:1px;}
+
+.snum{font-family:'Bebas Neue',cursive;font-size:18px;color:var(--c1);width:22px;flex-shrink:0;line-height:1;}
+
+
+/* BUTTONS */
+
+.sub-btn{margin-top:14px;width:100%;padding:15px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--c1),#9B8BFF);color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;letter-spacing:.04em;transition:opacity .16s,transform .1s;box-shadow:0 4px 20px rgba(123,111,255,.25);}
+
+.sub-btn:hover{opacity:.88;}
+
+.sub-btn:active{transform:scale(.98);}
+
+.sub-btn:disabled{background:var(--bg3);color:var(--text3);box-shadow:none;cursor:default;}
+
+.next-btn{display:none;margin-top:10px;width:100%;padding:15px;border-radius:12px;border:1px solid var(--border2);background:var(--card2);color:var(--text);font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;letter-spacing:.04em;transition:background .16s,transform .1s;display:none;}
+
+.next-btn:hover{background:var(--bg3);}
+
+.next-btn:active{transform:scale(.98);}
+
+
+/* FEEDBACK */
+
+.fb{margin-top:14px;padding:16px 16px;border-radius:12px;font-size:13px;line-height:1.75;display:none;border:1px solid;animation:fadeIn .22s ease;}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+
+.fb.ok{background:var(--ok-bg);border-color:var(--ok-bdr);}
+
+.fb.ng{background:var(--ng-bg);border-color:var(--ng-bdr);}
+
+.fb-head{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+
+.fb-head svg{width:16px;height:16px;flex-shrink:0;}
+
+.fb.ok .fb-head{color:var(--ok);}
+
+.fb.ng .fb-head{color:var(--ng);}
+
+.fb-body{color:var(--text2);font-size:13px;line-height:1.75;}
+
+
+/* RESULT */
+
+.res-hero{border-radius:20px;padding:36px 24px 30px;text-align:center;margin-top:18px;position:relative;overflow:hidden;border:1px solid var(--border2);background:var(--card);}
+
+.res-hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(123,111,255,.12) 0%,transparent 70%);pointer-events:none;}
+
+.res-num{font-family:'Bebas Neue',cursive;font-size:80px;line-height:1;letter-spacing:.05em;background:linear-gradient(135deg,#fff 0%,var(--c1) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.res-den{font-size:20px;color:var(--text2);}
+
+.res-lbl{font-size:11px;color:var(--text3);margin-top:4px;letter-spacing:.1em;}
+
+.res-title{font-family:'Bebas Neue',cursive;font-size:30px;letter-spacing:.12em;color:var(--text);margin-top:14px;}
+
+.res-comment{font-size:13px;line-height:1.8;margin-top:8px;color:var(--text2);white-space:pre-line;}
+
+.res-badge{display:inline-block;margin-top:16px;font-size:11px;font-weight:700;padding:5px 16px;border-radius:99px;letter-spacing:.06em;}
+
+.sec{background:var(--card);border-radius:20px;border:1px solid var(--border);margin-top:10px;padding:20px 20px 16px;}
+
+.sec-lbl{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;}
+
+.ax-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+
+.ax-nm{font-size:12px;font-weight:500;color:var(--text2);width:74px;flex-shrink:0;}
+
+.ax-track{flex:1;height:4px;background:var(--border);border-radius:99px;overflow:hidden;}
+
+.ax-bar{height:4px;border-radius:99px;transition:width .7s cubic-bezier(.4,0,.2,1);}
+
+.ax-sc{font-family:'Bebas Neue',cursive;font-size:16px;color:var(--text);width:32px;text-align:right;line-height:1;}
+
+.rev-item{padding:13px 0;border-bottom:1px solid var(--border);}
+
+.rev-item:last-child{border-bottom:none;}
+
+.rev-q{font-size:12px;color:var(--text3);margin-bottom:5px;line-height:1.6;}
+
+.rev-a{font-size:13px;color:var(--text2);line-height:1.6;display:flex;align-items:flex-start;gap:8px;}
+
+.rev-bdg{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;flex-shrink:0;white-space:nowrap;}
+
+.rev-bdg svg{width:10px;height:10px;}
+
+.bdg-ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bdr);}
+
+.bdg-ng{background:var(--ng-bg);color:var(--ng);border:1px solid var(--ng-bdr);}
+
+.btn-row{display:flex;gap:10px;margin-top:14px;}
+
+.retry-btn{flex:1;padding:15px;border-radius:12px;border:1px solid rgba(123,111,255,.35);background:transparent;color:var(--c1);font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:background .16s;letter-spacing:.04em;}
+
+.retry-btn:hover{background:var(--c1l);}
+
+.home-btn{flex:1;padding:15px;border-radius:12px;border:none;background:var(--card2);color:var(--text);font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:background .16s;letter-spacing:.04em;}
+
+.home-btn:hover{background:var(--bg3);}
+
+.retry-btn:active,.home-btn:active{transform:scale(.97);}
+
+
+@media(max-width:480px){
+
+  .cat-grid{grid-template-columns:1fr 1fr;}
+
+  .home-hero h1{font-size:38px;}
+
+  .q-text{font-size:14px;}
+
+  .res-num{font-size:64px;}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="hdr">
+
+  <div class="hdr-dot"></div>
+
+  <div class="hdr-logo">INTERVIEW QUIZ</div>
+
+</div>
+
+
+<!-- HOME -->
+
+<div class="screen active" id="s-home">
+
+  <div style="max-width:640px;width:100%;padding:0 16px;">
+
+    <div class="home-hero">
+
+      <div class="home-tag">INTERVIEW TRAINING</div>
+
+      <h1>面接対策<br>トレーニング</h1>
+
+      <p>カテゴリを選んで集中特訓。<br>企業が見る評価軸を完全攻略しよう。</p>
+
+    </div>
+
+    <div class="cat-grid">
+
+
+      <button class="cat-btn c-r" onclick="startQuiz('riyeki')">
+
+        <div class="glow"></div>
+
+        <span class="cat-cnt">5問</span>
+
+        <div class="cat-icon">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+
+          </svg>
+
+        </div>
+
+        <span class="cat-name">利益貢献度</span>
+
+        <span class="cat-desc">数字・プロセス・再現性を伝える技術</span>
+
+      </button>
+
+
+      <button class="cat-btn c-t" onclick="startQuiz('teichaku')">
+
+        <div class="glow"></div>
+
+        <span class="cat-cnt">5問</span>
+
+        <div class="cat-icon">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 6"/><path d="M12 12C12 7 17 4 21 6"/>
+
+          </svg>
+
+        </div>
+
+        <span class="cat-name">定着可能性</span>
+
+        <span class="cat-desc">転職理由・軸・ビジョンの一貫性</span>
+
+      </button>
+
+
+      <button class="cat-btn c-s" onclick="startQuiz('seichou')">
+
+        <div class="glow"></div>
+
+        <span class="cat-cnt">5問</span>
+
+        <div class="cat-icon">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+
+          </svg>
+
+        </div>
+
+        <span class="cat-name">成長角度</span>
+
+        <span class="cat-desc">失敗→改善・FBへの素直さを証明</span>
+
+      </button>
+
+
+      <button class="cat-btn c-q" onclick="startQuiz('teiseit')">
+
+        <div class="glow"></div>
+
+        <span class="cat-cnt">5問</span>
+
+        <div class="cat-icon">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+
+          </svg>
+
+        </div>
+
+        <span class="cat-name">定性的な要素</span>
+
+        <span class="cat-desc">笑顔・素直さ・向上心・清潔感</span>
+
+      </button>
+
+
+      <button class="cat-btn c-g" onclick="startQuiz('gyaku')">
+
+        <div class="glow"></div>
+
+        <span class="cat-cnt">5問</span>
+
+        <div class="cat-icon">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+
+          </svg>
+
+        </div>
+
+        <span class="cat-name">逆質問</span>
+
+        <span class="cat-desc">意欲と思考の深さを示す最後のチャンス</span>
+
+      </button>
+
+
+      <button class="cat-btn c-m" onclick="startQuiz('mix')">
+
+        <div class="glow"></div>
+
+        <span class="cat-cnt">10問</span>
+
+        <div class="cat-icon">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+
+          </svg>
+
+        </div>
+
+        <span class="cat-name">ミックス</span>
+
+        <span class="cat-desc">全カテゴリからランダム出題。総仕上げに。</span>
+
+      </button>
+
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- QUIZ -->
+
+<div class="screen" id="s-quiz">
+
+  <div class="prog-wrap">
+
+    <button class="back-btn" onclick="goHome()">
+
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+
+      カテゴリ選択に戻る
+
+    </button>
+
+    <div class="prog-meta">
+
+      <span class="prog-lbl" id="prog-lbl">Q 1 / 5</span>
+
+      <span class="prog-pct" id="prog-pct">20%</span>
+
+    </div>
+
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:20%"></div></div>
+
+  </div>
+
+  <div class="qcard" id="qcard">
+
+    <div id="ax-tag" class="ax-tag"><span class="dot"></span><span id="ax-label"></span></div>
+
+    <div id="q-type" class="q-type-lbl"></div>
+
+    <div id="q-text" class="q-text"></div>
+
+    <div id="opts" class="opts"></div>
+
+    <div id="fb" class="fb">
+
+      <div id="fb-head" class="fb-head"></div>
+
+      <div id="fb-body" class="fb-body"></div>
+
+    </div>
+
+    <button class="next-btn" id="next-btn" onclick="nextQ()"></button>
+
+  </div>
+
+</div>
+
+
+<!-- RESULT -->
+
+<div class="screen" id="s-result">
+
+  <div style="max-width:640px;width:100%;padding:0 16px;">
+
+    <div class="res-hero">
+
+      <div><span class="res-num" id="r-num">0</span><span class="res-den"> / <span id="r-tot">5</span></span></div>
+
+      <div class="res-lbl">CORRECT ANSWERS</div>
+
+      <div class="res-title" id="r-title"></div>
+
+      <div class="res-comment" id="r-comment"></div>
+
+      <div class="res-badge" id="r-badge"></div>
+
+    </div>
+
+    <div class="sec" id="axis-sec" style="display:none">
+
+      <div class="sec-lbl">Axis Score</div>
+
+      <div id="axis-rows"></div>
+
+    </div>
+
+    <div class="sec">
+
+      <div class="sec-lbl">Review</div>
+
+      <div id="rev-list"></div>
+
+    </div>
+
+    <div class="btn-row">
+
+      <button class="retry-btn" id="retry-btn">もう一度</button>
+
+      <button class="home-btn" onclick="goHome()">カテゴリ選択へ</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const BANK={
+
+  riyeki:[
+
+    {type:"選択",axis:"riyeki",q:"「これまでの営業成績を教えてください」——より評価される答えはどちら？",opts:["前職では毎月のように目標を達成し、気合と根性で社内トップクラスの成績を残せました。","月間目標200万円に対し120%達成を6ヶ月継続。紹介スキームを構築し成約率を15%→20%に改善しました。"],ans:1,fb:"【解説】数値（目標比・期間・改善率）＋プロセス（仕組み化）＋結論ファースト。「気合・根性」だけでは再現性が伝わりません。"},
+
+    {type:"複数選択",axis:"riyeki",q:"「5ステップフレームワーク」で評価されるポイントをすべて選んでください。",opts:["課題発見→分析→仮説→行動→結果の順で話す","「頑張りました」「気合で乗り切りました」で情熱を伝える","数値（目標比・期間・改善率）を必ず添える","仕組み化・標準化で再現性を証明する"],ans:[0,2,3],multi:true,fb:"【解説】5ステップで思考プロセスが伝わり、数値と仕組み化で再現性が証明されます。精神論だけでは差別化できません。"},
+
+    {type:"並べ替え",axis:"riyeki",q:"「5ステップフレームワーク」を正しい順番に並べ替えてください。",items:["行動","仮説","分析","実績","課題発見"],correctOrder:[4,2,1,0,3],fb:"【解説】「課題発見→分析→仮説→行動→実績」が正解。最初に「結論から○点あります」と宣言してからこの順で展開すると再現性が伝わります。"},
+
+    {type:"選択",axis:"riyeki",q:"目標未達を聞かれたとき——NGな答えの特徴はどれですか？",opts:["「Q2は90%未達。原因はリードの質低下と判明し、Q3では商談前ヒアリングを強化して112%リカバリーしました」","「その月はマーケのリード供給が少なく、景気の影響で顧客予算も縮小しており、営業個人としてはどうしようもなかったです」","「未達の期間がありました。録音を聞き直して自分のヒアリング精度の低さが原因と特定し、改善しました」","「目標比90%の時期があります。失注理由を分析した結果、提案タイミングが早すぎると判明し、翌月達成しました」"],ans:1,fb:"【解説】環境・他部署のせいにする「他責思考」は即減点。自分がどう分析し、どう動いたかの「自責思考＋改善サイクル」が評価されます。"},
+
+    {type:"選択",axis:"riyeki",q:"実績を話すとき、冒頭の一言として最も評価される切り出し方はどれですか？",opts:["「頑張った経験をお話しします。まず最初に…」","「成果として2点お伝えします。1点目は…」","「色々ありますが、強いて言えば…」","「以前の職場での話になりますが…」"],ans:1,fb:"【解説】「成果として○点お伝えします」と件数を先に宣言することで聞き手が構造を予測しやすくなり、論理的な印象を与えます。"}
+
+  ],
+
+  teichaku:[
+
+    {type:"選択",axis:"teichaku",q:"転職理由のポジティブ変換——正しい例はどれですか？",opts:["「上司の方針と合わず、ルーチンワークばかりで成長できない環境でした」","「年功序列の評価構造に限界を感じ、実力で評価される環境に挑戦したくなりました」","「給与が低く、福利厚生も充実していなかったため転職を決めました」","「人間関係が悪く、職場の雰囲気がとにかく辛かったです」"],ans:1,fb:"【解説】「逃げの転職」ではなく「挑戦のための転職」として語るのが鉄則。不満→成長欲求に変換することで定着懸念が払拭されます。"},
+
+    {type:"複数選択",axis:"teichaku",q:"キャリアビジョンで面接官が評価するポイントをすべて選んでください。",opts:["短期・中期・長期の時間軸で具体的に描かれている","「市場価値を高めたい」という抽象的な表現を軸にしている","個人成果→組織貢献→リーダーへの段階的成長が描けている","転職理由・軸・ビジョンが「成長×貢献」で一貫している"],ans:[0,2,3],multi:true,fb:"【解説】「市場価値」は抽象的すぎて減点対象。時間軸の明確さ・段階的成長・ストーリーの一貫性の3点が評価されます。"},
+
+    {type:"選択",axis:"teichaku",q:"面接官が「転職の軸を教えてください」と聞く本当の意図はどれですか？",opts:["給与・福利厚生の希望水準を把握するため","転職軸が明確か・自社の環境と合致するか・一貫したストーリーがあるかを確認するため","他社の選考状況を把握して採用スピードを調整するため","志望動機が本音かどうかを確かめるため"],ans:1,fb:"【解説】転職軸の質問では「一貫性」と「自社とのマッチ度」を確認しています。転職理由→軸→ビジョンがつながっているかが審査ポイント。"},
+
+    {type:"並べ替え",axis:"teichaku",q:"定着可能性を示す「ストーリーの流れ」を正しい順番に並べてください。",items:["キャリアビジョン","転職の軸","転職理由","志望動機"],correctOrder:[2,1,3,0],fb:"【解説】「転職理由→転職の軸→志望動機→キャリアビジョン」が一貫したストーリー。面接官はこの4つに矛盾がないかを見ています。"},
+
+    {type:"選択",axis:"teichaku",q:"「なぜ人材業界を志望しているのか」——刺さる答え方の3点セットはどれですか？",opts:["「人が好きだから」＋「就活で助けられたから」＋「安定していそうだから」","「原体験×課題意識」＋「数字への執着と人への熱量」＋「介在価値の言語化」","「コミュニケーションが得意だから」＋「成長できそうだから」＋「御社のブランドが好きだから」","「人の役に立ちたいから」＋「転職市場に興味があるから」＋「前職の経験が活かせるから」"],ans:1,fb:"【解説】合格の鍵は「なぜこの業界でないといけないか」を原体験＋課題意識＋貢献イメージの3点セットで語ること。「人が好き」だけでは差別化できません。"}
+
+  ],
+
+  seichou:[
+
+    {type:"選択",axis:"seichou",q:"第二新卒が「成長角度」を証明するための3つの要素——正しいものはどれですか？",opts:["①資格取得 ②高学歴のアピール ③ポテンシャルの主張","①失敗→改善の具体的サイクル ②FBを受け入れた行動例 ③自ら難題に飛び込んだ経験","①「頑張ります」という熱量 ②前職の在籍期間 ③柔軟な考え方","①自己分析の深さ ②業界知識の量 ③コミュニケーション能力"],ans:1,fb:"【解説】成長角度は「失敗→改善」「FB受容と行動」「自走した挑戦」の3点で具体的に証明します。「頑張ります」だけでは評価されません。"},
+
+    {type:"選択",axis:"seichou",q:"「失敗した経験と学びを教えてください」——NGな回答はどれですか？",opts:["「Q3目標未達。上司の指摘を受け商談録音を毎日フィードバックし、Q4は120%達成しました」","「まだ経験が浅いですが苦労を乗り越えてきました。御社で一人前になるよう頑張ります」","「異動直後に担当外の領域を週1でキャッチアップし、3ヶ月で単独受注を獲得しました」","「ヒアリング精度が低いという指摘を受け、毎日録音を聞き直して翌月改善できました」"],ans:1,fb:"【解説】「頑張る」「一人前になる」は受動的で貢献視点がありません。失敗→具体的改善行動→結果の流れで成長の再現性を示しましょう。"},
+
+    {type:"複数選択",axis:"seichou",q:"「素直さ」が面接で伝わる行動・言動をすべて選んでください。",opts:["「おっしゃる通りです、そこは考えていませんでした」と言える","上司のFBに対して「でも〜」と反論を先に述べる","指摘を受けたその場で行動に移した具体例を話せる","「自分の方法が正しいと思っていたのですが、試してみたら成果が出ました」と語れる"],ans:[0,2,3],multi:true,fb:"【解説】素直さ＝育成コストの低さ。FBを受け入れ即行動できるかが指標です。反論を先に述べる癖は「扱いにくい人」という印象を与えます。"},
+
+    {type:"選択",axis:"seichou",q:"成長角度のエピソードを話す際、「失敗→____→行動→結果」の流れで伝えると改善サイクルが最も明確になる。____に入るものはどれですか？",opts:["反省","原因分析","謝罪","目標設定"],ans:1,fb:"【解説】「失敗→原因分析→行動→結果」の流れが自責思考と再現性を同時に伝えます。原因を特定せずに行動だけ語ると深みが出ません。"},
+
+    {type:"選択",axis:"seichou",q:"「SaaSセールスを志望する理由」——合格する答え方の3点セットはどれですか？",opts:["IT業界の将来性 ＋ 成長したい気持ち ＋ 前職経験が活かせる","課題解決型営業への志向 ＋ データドリブンへの共感 ＋ 具体的なプロダクト理解","テクノロジーへの興味 ＋ チームワーク重視 ＋ 高いコミュニケーション力","高い目標達成意欲 ＋ お客様への親切心 ＋ 素直さ"],ans:1,fb:"【解説】「なぜSaaS×セールスか」を、営業スタイルへの共感＋データ志向＋プロダクト理解の3点で語ることが必要です。"}
+
+  ],
+
+  teiseit:[
+
+    {type:"選択",axis:"teiseit",q:"面接官が「笑顔」を見る本当の理由はどれですか？",opts:["明るい性格かどうかを確認するため","顧客の前でも同じ表情ができるかを確認するため","緊張していないかを確認するため","チームで一緒に働きやすいかを確認するため"],ans:1,fb:"【解説】特に対面営業・HR職では「この人はお客様の前でも同じ顔ができるか」を見ています。笑顔がない候補者は顧客接点のある職種では即減点になりやすいです。"},
+
+    {type:"複数選択",axis:"teiseit",q:"人事が「向上心がある」と判断するポイントをすべて選んでください。",opts:["「最近学んでいること」を即答できる","「特に何もしていないですが、入社してから頑張ります」と答える","読んでいる本・受けている講座など具体的な行動がある","現状の課題を自分で言語化し、改善しようとしている姿勢がある"],ans:[0,2,3],multi:true,fb:"【解説】向上心は具体的な行動（読書・勉強・副業等）で判断されます。「入社してから頑張る」は現状維持志向と見られ、採用メリットを感じさせません。"},
+
+    {type:"並べ替え",axis:"teiseit",q:"面接前日にチェックすべき「清潔感の5項目」を重要度が高い順に並べてください。",items:["靴のケア","爪・においのチェック","服装・シワのチェック","髪型のセット","バッグの整理"],correctOrder:[2,3,1,0,4],fb:"【解説】清潔感は「自社のブランドを体現できるか」の指標。服装→髪型→爪・におい→靴の順が基本。全て前日に確認する習慣をつけましょう。"},
+
+    {type:"選択",axis:"teiseit",q:"面接中に素直さを示すNGな行動はどれですか？",opts:["面接官の指摘に「おっしゃる通りです、考えていませんでした」と応じる","面接官の質問の意図をくんで、求められている情報を柔軟に補足する","「その点はどうですか？」と突っ込まれた際、「でも自分の経験では〜」と自己流を主張する","「そのご指摘、とても参考になりました」と面接の学びを前向きに受け取る"],ans:2,fb:"【解説】自己流へのこだわりが強い人は「育成コストが高い」と判断されます。FBを受け入れ即行動できる柔軟さが素直さの証明です。"},
+
+    {type:"選択",axis:"teiseit",q:"スペックが同じ候補者が並んだとき、最終的な合否を分ける決め手として最も正しいものはどれですか？",opts:["学歴・資格の差","「この人と働きたいか」という定性的な印象","面接の回答時間の長さ","志望動機の文字数"],ans:1,fb:"【解説】「この人と働きたいか」という感覚が合否を分けます。笑顔・素直さ・向上心・清潔感はその印象を作る要素。スペックだけでは差がつかない局面で効いてきます。"}
+
+  ],
+
+  gyaku:[
+
+    {type:"選択",axis:"gyaku",q:"逆質問でNGとなる質問はどれですか？",opts:["「入社後、最短で成果を出すために準備しておくべきことは何ですか？」","「残業はどのくらいですか？有給は取れますか？給与はいつ上がりますか？」","「御社で評価されやすい人・されにくい人の違いはどこですか？」","「今日の面接を通じて私への懸念点があれば教えてください」"],ans:1,fb:"【解説】条件確認は内定後でOK。逆質問は「意欲・覚悟・思考の深さ」を示す最後のチャンス。事業・役割・カルチャーに関する質問を準備しましょう。"},
+
+    {type:"複数選択",axis:"gyaku",q:"「覚悟・コミットメントを示す」逆質問をすべて選んでください。",opts:["「現在のチームで最も成果を出している方は、どんな行動・姿勢の方ですか？」","「有給休暇の取得率はどのくらいですか？」","「率直にお聞きしたいのですが、今日の面接を通じて私への懸念点があれば教えてください」","「入社後、最短で成果を出すために事前に準備しておくべきことは何ですか？」"],ans:[0,2,3],multi:true,fb:"【解説】コミットメントを示す逆質問は「成果を出している人の姿勢」「自分への懸念点」「入社前準備」を聞くもの。条件確認ではなく覚悟を示しましょう。"},
+
+    {type:"選択",axis:"gyaku",q:"逆質問がある理由として最も正しいものはどれですか？",opts:["面接官が候補者の疑問や不安を解消するための時間","候補者が質問を通じて意欲・覚悟・思考の深さをPRできる唯一の時間","企業が給与条件の最終確認をする時間","候補者がリラックスするための雑談タイム"],ans:1,fb:"【解説】逆質問は「求職者から企業へ質問によって意欲をPRできる時間」。この時間で合否が逆転することもあります。最後まで気を抜かないようにしましょう。"},
+
+    {type:"並べ替え",axis:"gyaku",q:"逆質問の「3カテゴリ」を、面接での優先度が高い順に並べてください。",items:["カルチャー・成長環境を確認する","条件（給与・残業）を確認する","覚悟・コミットメントを示す","事業・戦略への理解を示す"],correctOrder:[3,2,0,1],fb:"【解説】「事業・戦略→覚悟・コミットメント→カルチャー確認」の順で優先度が高い。条件確認は内定後に行うもので、面接の場では最低優先度です。"},
+
+    {type:"選択",axis:"gyaku",q:"「今日の面接を通じて私に感じた____があれば教えていただけますか？」——____に入る、覚悟を最も強く示せる言葉はどれですか？",opts:["良い印象","懸念点","期待感","改善点"],ans:1,fb:"【解説】「懸念点を教えてください」という逆質問は、FBを受け入れる素直さと本気で入社したい覚悟を同時に示します。面接官の印象に強く残ります。"}
+
+  ]
+
+};
+
+
+const SVG_OK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>';
+
+const SVG_NG='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg>';
+
+
+function getMix(){
+
+  const all=[];Object.values(BANK).forEach(function(qs){qs.forEach(function(q){all.push(q);});});
+
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}
+
+  return all.slice(0,10);
+
+}
+
+
+let curCat="",curQs=[],curIdx=0,score=0,userAnswers=[],answered=false;
+
+const CAT_LABELS={riyeki:"利益貢献度",teichaku:"定着可能性",seichou:"成長角度",teiseit:"定性的な要素",gyaku:"逆質問",mix:"ミックス"};
+
+const AX_CLASS={riyeki:"ax-r",teichaku:"ax-t",seichou:"ax-s",teiseit:"ax-q",gyaku:"ax-g",mix:"ax-m"};
+
+const PFILL={riyeki:"linear-gradient(90deg,var(--c1),#9B8BFF)",teichaku:"linear-gradient(90deg,var(--c2),#00E8C0)",seichou:"linear-gradient(90deg,var(--c3),#FF9966)",teiseit:"linear-gradient(90deg,var(--c4),#FF70AA)",gyaku:"linear-gradient(90deg,var(--c5),#FFB830)",mix:"linear-gradient(90deg,var(--c6),var(--c1))"};
+
+const BADGE_S={riyeki:"background:var(--c1l);color:var(--c1);border:1px solid rgba(123,111,255,.3)",teichaku:"background:var(--c2l);color:var(--c2);border:1px solid rgba(0,201,167,.3)",seichou:"background:var(--c3l);color:var(--c3);border:1px solid rgba(255,107,107,.3)",teiseit:"background:var(--c4l);color:var(--c4);border:1px solid rgba(255,155,221,.3)",gyaku:"background:var(--c5l);color:var(--c5);border:1px solid rgba(255,208,96,.3)",mix:"background:var(--c6l);color:var(--c6);border:1px solid rgba(78,205,196,.3)"};
+
+const AX_COLORS={riyeki:"var(--c1)",teichaku:"var(--c2)",seichou:"var(--c3)",teiseit:"var(--c4)",gyaku:"var(--c5)"};
+
+
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active");});document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
+
+
+function startQuiz(cat){
+
+  curCat=cat;
+
+  curQs=cat==="mix"?getMix():[...BANK[cat]];
+
+  for(let i=curQs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[curQs[i],curQs[j]]=[curQs[j],curQs[i]];}
+
+  curQs=curQs.map(function(q){
+
+    if(q.type==="選択"||q.type==="複数選択"){
+
+      const im=q.opts.map(function(_,i){return i;});
+
+      for(let i=im.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[im[i],im[j]]=[im[j],im[i]];}
+
+      const no=im.map(function(i){return q.opts[i];});
+
+      const na=Array.isArray(q.ans)?q.ans.map(function(a){return im.indexOf(a);}):im.indexOf(q.ans);
+
+      return Object.assign({},q,{opts:no,ans:na});
+
+    }
+
+    if(q.type==="並べ替え"){
+
+      const items=[...q.items];
+
+      for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
+
+      return Object.assign({},q,{shuffledItems:items});
+
+    }
+
+    return q;
+
+  });
+
+  curIdx=0;score=0;userAnswers=[];
+
+  show("s-quiz");renderQ();
+
+}
+
+
+function goHome(){show("s-home");}
+
+
+function renderQ(){
+
+  answered=false;
+
+  const q=curQs[curIdx],total=curQs.length;
+
+  const pct=Math.round(((curIdx+1)/total)*100);
+
+  document.getElementById("prog-lbl").textContent="Q "+(curIdx+1)+" / "+total;
+
+  document.getElementById("prog-pct").textContent=pct+"%";
+
+  const pf=document.getElementById("prog-fill");
+
+  pf.style.background=PFILL[curCat]||PFILL.mix;
+
+  pf.style.width=pct+"%";
+
+  const axKey=curCat==="mix"?q.axis:curCat;
+
+  document.getElementById("ax-tag").className="ax-tag "+(AX_CLASS[axKey]||"ax-m");
+
+  document.getElementById("ax-label").textContent=CAT_LABELS[axKey]||"";
+
+  document.getElementById("q-type").textContent=q.type||"";
+
+  document.getElementById("q-text").textContent=q.q;
+
+  document.getElementById("fb").style.display="none";
+
+  const nb=document.getElementById("next-btn");
+
+  nb.style.display="none";
+
+  nb.textContent=curIdx<total-1?"次の問題へ →":"結果を見る →";
+
+  const card=document.getElementById("qcard");
+
+  card.style.animation="none";card.offsetHeight;card.style.animation="slideUp .35s cubic-bezier(.4,0,.2,1)";
+
+  const c=document.getElementById("opts");
+
+  c.innerHTML="";c.className="opts";
+
+  if(c._sub){c._sub.remove();delete c._sub;}
+
+  if(q.type==="選択")renderChoice(q,c,false);
+
+  else if(q.type==="複数選択")renderChoice(q,c,true);
+
+  else if(q.type==="並べ替え")renderSort(q,c);
+
+}
+
+
+function renderChoice(q,c,multi){
+
+  let sel=new Set();
+
+  q.opts.forEach(function(o,i){
+
+    const btn=document.createElement("button");btn.className="opt";btn.textContent=o;
+
+    if(multi){
+
+      btn.onclick=function(){if(answered)return;if(sel.has(i)){sel.delete(i);btn.classList.remove("selected");}else{sel.add(i);btn.classList.add("selected");}};
+
+    }else{
+
+      btn.onclick=function(){
+
+        if(answered)return;answered=true;
+
+        c.querySelectorAll(".opt").forEach(function(b,j){b.disabled=true;if(j===q.ans)b.classList.add("correct");else if(j===i&&i!==q.ans)b.classList.add("wrong");});
+
+        const ok=i===q.ans;if(ok)score++;
+
+        userAnswers.push({q:q.q,ok:ok,correct:q.opts[q.ans],axis:curCat==="mix"?q.axis:curCat});
+
+        showFb(ok,q.fb);document.getElementById("next-btn").style.display="block";
+
+      };
+
+    }
+
+    c.appendChild(btn);
+
+  });
+
+  if(multi){
+
+    const sub=document.createElement("button");sub.className="sub-btn";sub.textContent="回答する";
+
+    sub.onclick=function(){
+
+      if(answered)return;answered=true;sub.disabled=true;
+
+      const correct=new Set(Array.isArray(q.ans)?q.ans:[q.ans]);
+
+      const ok=sel.size===correct.size&&Array.from(sel).every(function(v){return correct.has(v);});
+
+      c.querySelectorAll(".opt").forEach(function(b,i){b.disabled=true;b.classList.remove("selected");if(correct.has(i))b.classList.add("correct");else if(sel.has(i)&&!correct.has(i))b.classList.add("wrong");});
+
+      if(ok)score++;
+
+      const cl=Array.from(correct).map(function(i){return q.opts[i];}).join("、");
+
+      userAnswers.push({q:q.q,ok:ok,correct:cl,axis:curCat==="mix"?q.axis:curCat});
+
+      showFb(ok,q.fb);document.getElementById("next-btn").style.display="block";
+
+    };
+
+    c.appendChild(sub);c._sub=sub;
+
+  }
+
+}
+
+
+let dragSrc=null;
+
+function renderSort(q,c){
+
+  c.className="opts sort-area";
+
+  const items=q.shuffledItems||[...q.items];
+
+  items.forEach(function(item){
+
+    const el=document.createElement("div");el.className="sort-item";el.dataset.val=item;el.draggable=true;
+
+    el.innerHTML='<div class="sort-handle"><span></span><span></span><span></span></div><span class="snum"></span><span>'+item+'</span>';
+
+    addDrag(el,c);c.appendChild(el);
+
+  });
+
+  updateNums(c);
+
+  const sub=document.createElement("button");sub.className="sub-btn";sub.style.marginTop="12px";sub.textContent="この順番で回答する";
+
+  sub.onclick=function(){
+
+    if(answered)return;answered=true;sub.disabled=true;
+
+    const cur=Array.from(c.querySelectorAll(".sort-item")).map(function(el){return el.dataset.val;});
+
+    const correct=q.correctOrder.map(function(i){return q.items[i];});
+
+    const ok=cur.join(",")===correct.join(",");
+
+    if(ok)score++;
+
+    const cs=correct.join(" → ");
+
+    userAnswers.push({q:q.q,ok:ok,correct:cs,axis:curCat==="mix"?q.axis:curCat});
+
+    showFb(ok,q.fb+(ok?"":" 正しい順："+cs));
+
+    document.getElementById("next-btn").style.display="block";
+
+  };
+
+  c.after(sub);c._sub=sub;
+
+}
+
+
+function addDrag(el,c){
+
+  el.addEventListener("dragstart",function(){dragSrc=el;el.classList.add("dragging");});
+
+  el.addEventListener("dragend",function(){el.classList.remove("dragging");dragSrc=null;updateNums(c);});
+
+  el.addEventListener("dragover",function(e){e.preventDefault();if(dragSrc&&dragSrc!==el){const all=Array.from(c.querySelectorAll(".sort-item"));if(all.indexOf(dragSrc)<all.indexOf(el))el.after(dragSrc);else el.before(dragSrc);}});
+
+  el.addEventListener("touchstart",function(){el.classList.add("dragging");},{passive:true});
+
+  el.addEventListener("touchmove",function(e){
+
+    e.preventDefault();const ty=e.touches[0].clientY;
+
+    const all=Array.from(c.querySelectorAll(".sort-item"));
+
+    let placed=false;
+
+    for(const o of all){if(o===el)continue;const r=o.getBoundingClientRect();if(ty<r.top+r.height/2){c.insertBefore(el,o);placed=true;break;}}
+
+    if(!placed)c.appendChild(el);
+
+    updateNums(c);
+
+  },{passive:false});
+
+  el.addEventListener("touchend",function(){el.classList.remove("dragging");updateNums(c);});
+
+}
+
+function updateNums(c){c.querySelectorAll(".sort-item .snum").forEach(function(n,i){n.textContent=(i+1)+"."});}
+
+
+function showFb(ok,text){
+
+  const fb=document.getElementById("fb");
+
+  fb.className="fb "+(ok?"ok":"ng");
+
+  fb.style.display="block";
+
+  const head=document.getElementById("fb-head");
+
+  head.innerHTML=(ok?SVG_OK:SVG_NG)+(ok?"正解":"不正解");
+
+  document.getElementById("fb-body").textContent=text;
+
+}
+
+
+function nextQ(){
+
+  const c=document.getElementById("opts");
+
+  if(c._sub){c._sub.remove();delete c._sub;}
+
+  curIdx++;
+
+  if(curIdx>=curQs.length)showResult();
+
+  else renderQ();
+
+}
+
+
+function showResult(){
+
+  const total=curQs.length;
+
+  document.getElementById("r-num").textContent=score;
+
+  document.getElementById("r-tot").textContent=total;
+
+  const pct=score/total;
+
+  let title,comment;
+
+  if(pct>=0.9){title="PERFECT";comment="企業視点の評価軸を完全に理解できています。\n本番でも自信を持って臨みましょう。";}
+
+  else if(pct>=0.7){title="ALMOST THERE";comment="基本的な理解はできています。\n間違えた問題の解説を読み直して\n本番前に復習しましょう。";}
+
+  else{title="KEEP GOING";comment="このカテゴリをもう一度学習してから\n再チャレンジしてみましょう！";}
+
+  document.getElementById("r-title").textContent=title;
+
+  document.getElementById("r-comment").textContent=comment;
+
+  const badge=document.getElementById("r-badge");
+
+  badge.textContent=CAT_LABELS[curCat];badge.style.cssText=BADGE_S[curCat]||BADGE_S.mix;
+
+
+  const axisSec=document.getElementById("axis-sec");
+
+  if(curCat==="mix"){
+
+    axisSec.style.display="block";
+
+    const aS={riyeki:0,teichaku:0,seichou:0,teiseit:0,gyaku:0};
+
+    const aT={riyeki:0,teichaku:0,seichou:0,teiseit:0,gyaku:0};
+
+    userAnswers.forEach(function(ua){if(ua.axis&&aT[ua.axis]!==undefined){aT[ua.axis]++;if(ua.ok)aS[ua.axis]++;}});
+
+    const arows=document.getElementById("axis-rows");arows.innerHTML="";
+
+    Object.keys(aT).forEach(function(k){
+
+      const t=aT[k]||1,s=aS[k];
+
+      const row=document.createElement("div");row.className="ax-row";
+
+      row.innerHTML='<span class="ax-nm">'+CAT_LABELS[k]+'</span><div class="ax-track"><div class="ax-bar" style="background:'+AX_COLORS[k]+';box-shadow:0 0 8px '+AX_COLORS[k]+';width:'+Math.round(s/t*100)+'%"></div></div><span class="ax-sc">'+s+'/'+t+'</span>';
+
+      arows.appendChild(row);
+
+    });
+
+  }else{axisSec.style.display="none";}
+
+
+  const rev=document.getElementById("rev-list");rev.innerHTML="";
+
+  userAnswers.forEach(function(ua,i){
+
+    const d=document.createElement("div");d.className="rev-item";
+
+    const bdg='<span class="rev-bdg '+(ua.ok?"bdg-ok":"bdg-ng")+'">'+(ua.ok?SVG_OK:SVG_NG)+(ua.ok?"正解":"不正解")+'</span>';
+
+    const corr=ua.correct&&ua.correct.length>52?ua.correct.slice(0,52)+"…":ua.correct||"";
+
+    d.innerHTML='<div class="rev-q">Q'+(i+1)+' '+ua.q+'</div><div class="rev-a">'+bdg+corr+'</div>';
+
+    rev.appendChild(d);
+
+  });
+
+
+  document.getElementById("retry-btn").onclick=function(){startQuiz(curCat);};
+
+  show("s-result");
+
+}
+
+</script>
+
+</body>
+
+</html>
+
